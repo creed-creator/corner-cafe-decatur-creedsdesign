@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Corner Cafe | Decatur, Indiana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#c8a96e;
+    --dark:#1a1a1a;
+    --warm:#2b1f14;
+    --cream:#f9f5ef;
+    --text:#3a3028;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:18px 40px;
+    display:flex;align-items:center;justify-content:space-between;
+    transition:background .4s,backdrop-filter .4s,box-shadow .4s;
+  }
+  nav.scrolled{
+    background:rgba(26,18,10,.88);
+    backdrop-filter:blur(12px);
+    box-shadow:0 2px 20px rgba(0,0,0,.3);
+  }
+  .nav-logo{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;font-weight:700;letter-spacing:.5px}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+  .mobile-menu{
+    display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(26,18,10,.97);z-index:99;
+    flex-direction:column;align-items:center;justify-content:center;gap:36px;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{color:#fff;font-size:1.4rem;font-family:'Playfair Display',serif;text-decoration:none}
+  .mobile-close{position:absolute;top:24px;right:32px;color:#fff;font-size:2rem;cursor:pointer;background:none;border:none}
+
+  /* HERO */
+  .hero{
+    height:100vh;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-slide{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    animation:kenburns 8s ease-in-out infinite alternate;
+    transition:opacity 1.2s;
+    opacity:0;
+  }
+  .hero-slide.active{opacity:1}
+  @keyframes kenburns{
+    0%{transform:scale(1) translate(0,0)}
+    100%{transform:scale(1.08) translate(-1%,-1%)}
+  }
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.38) 0%,rgba(0,0,0,.55) 100%)}
+  .hero-content{
+    position:relative;z-index:2;text-align:center;color:#fff;
+    padding:0 20px;
+    animation:fadeUp .9s ease both;animation-delay:.3s;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .hero-eyebrow{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);font-weight:700;line-height:1.05;margin-bottom:20px}
+  .hero-sub{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.82);margin-bottom:36px;letter-spacing:.3px}
+  .hero-btn{
+    display:inline-block;padding:14px 36px;
+    border:2px solid var(--gold);color:#fff;text-decoration:none;
+    font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+    transition:all .3s;
+  }
+  .hero-btn:hover{background:var(--gold);color:var(--dark)}
+
+  /* SECTION BASE */
+  section{padding:80px 40px}
+  .section-label{font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--dark);line-height:1.2;margin-bottom:20px}
+  .divider{width:48px;height:3px;background:var(--gold);margin-bottom:32px}
+  .section-body{font-size:.98rem;line-height:1.85;color:#5a4e44;max-width:600px}
+
+  /* STATS STRIP */
+  .stats{background:var(--warm);padding:48px 40px;display:flex;justify-content:center;gap:80px;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--gold);font-weight:700}
+  .stat-label{font-size:.75rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:6px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto}
+  .about-img-wrap{position:relative}
+  .about-img{width:100%;height:480px;object-fit:cover;display:block}
+  .about-frame{position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;border:2px solid var(--gold);z-index:-1}
+  .feature-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .feature-card{
+    padding:18px;border:1px solid rgba(200,169,110,.25);
+    transition:transform .3s,box-shadow .3s,border-color .3s;cursor:default;
+  }
+  .feature-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--gold)}
+  .feature-icon{font-size:1.4rem;margin-bottom:8px}
+  .feature-card h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--dark);margin-bottom:4px}
+  .feature-card p{font-size:.8rem;color:#7a6e64;line-height:1.6}
+
+  /* GALLERY */
+  .gallery-section{background:var(--cream);padding:80px 40px}
+  .gallery-header{text-align:center;margin-bottom:48px}
+  .gallery-header .section-body{margin:0 auto;text-align:center}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:auto auto;
+    gap:12px;max-width:1100px;margin:0 auto;
+  }
+  .gallery-item{overflow:hidden;position:relative}
+  .gallery-item:first-child{grid-column:span 2;grid-row:span 1}
+  .gallery-item img{
+    width:100%;height:280px;object-fit:cover;display:block;
+    transition:transform .5s ease;
+  }
+  .gallery-item:first-child img{height:380px}
+  .gallery-item:hover img{transform:scale(1.06)}
+
+  /* MENU */
+  .menu-section{max-width:1100px;margin:0 auto}
+  .menu-tabs{display:flex;gap:0;border-bottom:2px solid rgba(200,169,110,.25);margin-bottom:40px;flex-wrap:wrap}
+  .tab-btn{
+    padding:12px 28px;background:none;border:none;cursor:pointer;
+    font-family:'Inter',sans-serif;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#9a8e84;font-weight:500;transition:color .2s;
+    border-bottom:3px solid transparent;margin-bottom:-2px;
+  }
+  .tab-btn.active{color:var(--dark);border-bottom-color:var(--gold)}
+  .tab-btn:hover{color:var(--dark)}
+  .tab-pane{display:none}
+  .tab-pane.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .menu-card{
+    padding:22px;border:1px solid rgba(200,169,110,.2);
+    transition:all .3s;
+  }
+  .menu-card:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(0,0,0,.07)}
+  .menu-card-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .menu-card h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark)}
+  .menu-price{color:var(--gold);font-weight:600;font-size:.95rem;white-space:nowrap;margin-left:12px}
+  .menu-card p{font-size:.8rem;color:#7a6e64;line-height:1.6}
+
+  /* TESTIMONIAL */
+  .testimonial{background:var(--dark);padding:80px 40px;text-align:center}
+  .quote-mark{font-family:'Playfair Display',serif;font-size:5rem;color:var(--gold);line-height:.5;margin-bottom:20px;opacity:.6}
+  .quote-text{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;max-width:780px;margin:0 auto 28px;line-height:1.5;font-style:italic}
+  .quote-author{font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+  /* CONTACT */
+  .contact-section{background:var(--cream);padding:80px 40px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:40px auto 0}
+  .contact-card{
+    background:#fff;padding:32px 24px;text-align:center;
+    border-bottom:3px solid transparent;
+    transition:transform .3s,box-shadow .3s,border-color .3s;
+  }
+  .contact-card:hover{transform:translateY(-5px);box-shadow:0 8px 28px rgba(0,0,0,.09);border-color:var(--gold)}
+  .contact-icon{font-size:2rem;margin-bottom:14px}
+  .contact-card h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:10px}
+  .contact-card a{color:#6a5e54;text-decoration:none;font-size:.88rem;line-height:1.7;display:block;transition:color .2s}
+  .contact-card a:hover{color:var(--gold)}
+
+  /* FOOTER */
+  footer{background:var(--dark);padding:32px 40px;text-align:center}
+  footer p{color:rgba(255,255,255,.4);font-size:.78rem;letter-spacing:.5px}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav{padding:16px 20px}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    section{padding:60px 20px}
+    .about{grid-template-columns:1fr;gap:40px}
+    .about-frame{display:none}
+    .stats{gap:40px}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .gallery-item:first-child{grid-column:span 2}
+    .contact-grid{grid-template-columns:1fr}
+    .feature-cards{grid-template-columns:1fr}
+    .menu-tabs{gap:0}
+    .tab-btn{padding:10px 16px;font-size:.75rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Corner Cafe</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">&#215;</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-slide active" style="background-image:url('photo_1.jpg')"></div>
+  <div class="hero-slide" style="background-image:url('photo_3.jpg')"></div>
+  <div class="hero-slide" style="background-image:url('photo_4.jpg')"></div>
+  <div class="hero-slide" style="background-image:url('photo_8.jpg')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Decatur, Indiana</p>
+    <h1 class="hero-title">Corner Cafe</h1>
+    <p class="hero-sub">Made from scratch. Served with heart.</p>
+    <a href="#menu" class="hero-btn">View Menu</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal"><div class="stat-num">9+</div><div class="stat-label">Years Serving Decatur</div></div>
+  <div class="stat reveal"><div class="stat-num">100%</div><div class="stat-label">Made From Scratch</div></div>
+  <div class="stat reveal"><div class="stat-num">4.6★</div><div class="stat-label">Community Rating</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="photo_7.jpg" alt="Corner Cafe interior"/>
+      <div class="about-frame"></div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Homemade food, a warm welcome</h2>
+      <div class="divider"></div>
+      <p class="section-body">Corner Cafe has been a staple of downtown Decatur since 2016. Everything on the menu is made from scratch — from the hand-breaded tenderloins to the homemade pies cooling on the counter. We're a small place with big flavor, and we're proud of every plate we put out.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="feature-icon">🥧</div>
+          <h4>Homemade Pies</h4>
+          <p>Baked fresh daily. Peach, cherry, blueberry peach combo, and more.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🥩</div>
+          <h4>Hand-Breaded Tenderloins</h4>
+          <p>The real deal. Made by hand, every single time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🥗</div>
+          <h4>Fresh Salads</h4>
+          <p>Oriental chicken, chicken bacon ranch — crisp and loaded.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">☕</div>
+          <h4>Breakfast Done Right</h4>
+          <p>Croissant sandwiches, breakfast tacos, and more every morning.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-label">Our Food</p>
+    <h2 class="section-title">Fresh out of the kitchen</h2>
+    <div class="divider" style="margin:0 auto 20px"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><img src="photo_3.jpg" alt="Corner Cafe food"/></div>
+    <div class="gallery-item"><img src="photo_4.jpg" alt="Corner Cafe dish"/></div>
+    <div class="gallery-item"><img src="photo_8.jpg" alt="Corner Cafe interior"/></div>
+    <div class="gallery-item"><img src="photo_1.jpg" alt="Corner Cafe meal"/></div>
+    <div class="gallery-item"><img src="photo_7.jpg" alt="Corner Cafe kitchen"/></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-section">
+    <div class="reveal" style="text-align:center;margin-bottom:48px">
+      <p class="section-label">What We Serve</p>
+      <h2 class="section-title">The Menu</h2>
+      <div class="divider" style="margin:0 auto"></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="switchTab('salads',this)">Salads</button>
+      <button class="tab-btn" onclick="switchTab('burgers',this)">Burgers</button>
+      <button class="tab-btn" onclick="switchTab('sandwiches',this)">Sandwiches</button>
+    </div>
+    <div id="salads" class="tab-pane active reveal">
+      <div class="menu-card">
+        <div class="menu-card-top"><h4>Oriental Chicken Salad</h4><span class="menu-price">$13.00</span></div>
+        <p>A crowd favorite. Crisp greens, tender chicken, and a savory sesame dressing.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><h4>Chicken Bacon Ranch Salad</h4><span class="menu-price">$13.00</span></div>
+        <p>Fresh greens topped with grilled chicken, crispy bacon, and house ranch.</p>
+      </div>
+    </div>
+    <div id="burgers" class="tab-pane reveal">
+      <div class="menu-card">
+        <div class="menu-card-top"><h4>Hamburger</h4><span class="menu-price">$12.00</span></div>
+        <p>A simple, perfect burger. Made with fresh beef on a toasted bun.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><h4>BBQ Bacon Burger</h4><span class="menu-price">$13.50</span></div>
+        <p>Loaded with crispy bacon, tangy BBQ sauce, and all the fixings.</p>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top"><h4>Mushroom Swiss Burger</h4><span class="menu-price">$13.50</span></div>
+        <p>Sautéed mushrooms, melted Swiss, and our house sauce on a fresh patty.</p>
+      </div>
+    </div>
+    <div id="sandwiches" class="tab-pane reveal">
+      <div class="menu-card">
+        <div class="menu-card-top"><h4>Hand-Breaded Tenderloin</h4><span class="menu-price">$18.30</span></div>
+        <p>Real old-fashioned comfort food. Served open-faced and hot with mashed potatoes and gravy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial">
+  <div class="quote-mark">"</div>
+  <p class="quote-text reveal">Everything is made from scratch. The pies, the tenderloins — you just don't find cooking like this anymore.</p>
+  <p class="quote-author reveal">— Decatur Local</p>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div style="text-align:center" class="reveal">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Come on in</h2>
+    <div class="divider" style="margin:0 auto"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <div class="contact-icon">📍</div>
+      <h4>Location</h4>
+      <a href="https://maps.google.com/?q=105+N+13th+St+Decatur+IN+46733" target="_blank">105 N 13th St<br>Decatur, IN 46733</a>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-icon">📞</div>
+      <h4>Phone</h4>
+      <a href="tel:+12602230244">(260) 223-0244</a>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-icon">🕐</div>
+      <h4>Hours</h4>
+      <a>Tue – Fri: 7am – 2pm<br>Sat: 7am – 2pm<br>Mon: Closed</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Corner Cafe &mdash; 105 N 13th St, Decatur, Indiana</p>
+</footer>
+
+<script>
+// Hero slideshow
+let slideIdx=0;
+const slides=document.querySelectorAll('.hero-slide');
+function nextSlide(){
+  slides[slideIdx].classList.remove('active');
+  slideIdx=(slideIdx+1)%slides.length;
+  slides[slideIdx].classList.add('active');
+}
+setInterval(nextSlide,4500);
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Hamburger
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Tabs
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
+<!-- updated Mon Mar 30 20:32:40 UTC 2026 -->
